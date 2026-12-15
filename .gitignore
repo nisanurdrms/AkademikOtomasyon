@@ -1,0 +1,26 @@
+
+# Build dosyaları
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Veritabanı
+*.db
+*.db-shm
+*.db-wal
+
+# Gizli ve yerel ayarlar
+appsettings.Local.json
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db

@@ -1,0 +1,97 @@
+
+@{
+    ViewData["Title"] = "Yeni Kullanıcı Ekle";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Yeni Kullanıcı Ekle</h2>
+
+    @if (ViewBag.Hata != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Hata
+        </div>
+    }
+
+    <form method="post" action="/Kullanici/KullaniciKayit">
+
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Kullanıcı Adı</label>
+            <input type="text" name="userName" class="form-control"
+                   required maxlength="50">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">E-posta</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Şifre</label>
+            <input type="password" name="password" class="form-control"
+                   required minlength="8">
+            <small class="text-muted">Şifre en az 8 karakter olmalıdır.</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Kullanıcı Türü</label>
+            <select name="role" id="role" class="form-select" required>
+                <option value="">Kullanıcı türü seçiniz</option>
+                <option value="Ogrenci">Öğrenci</option>
+                <option value="Ogretmen">Öğretmen</option>
+                <option value="Memur">Öğrenci İşleri</option>
+                <option value="Admin">Yönetici</option>
+            </select>
+        </div>
+
+        <div class="mb-3" id="ogrenciAlan" style="display:none;">
+            <label class="form-label">Öğrenci Seçiniz</label>
+            <select name="OgrenciID" class="form-select">
+                <option value="">Öğrenci seçiniz</option>
+
+                @foreach (var ogrenci in ViewBag.Ogrenciler)
+                {
+                    <option value="@ogrenci.id">
+                        @ogrenci.OgrNo - @ogrenci.Ad @ogrenci.Soyad
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3" id="ogretmenAlan" style="display:none;">
+            <label class="form-label">Öğretmen Seçiniz</label>
+            <select name="OgretmenID" class="form-select">
+                <option value="">Öğretmen seçiniz</option>
+
+                @foreach (var ogretmen in ViewBag.Ogretmenler)
+                {
+                    <option value="@ogretmen.id">
+                        @ogretmen.Ad @ogretmen.Soyad
+                    </option>
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Kullanıcı Oluştur
+        </button>
+
+        <a href="/Kullanici/Index" class="btn btn-secondary">
+            İptal
+        </a>
+
+    </form>
+</div>
+
+<script>
+    document.getElementById("role").addEventListener("change", function () {
+
+        document.getElementById("ogrenciAlan").style.display =
+            this.value === "Ogrenci" ? "block" : "none";
+
+        document.getElementById("ogretmenAlan").style.display =
+            this.value === "Ogretmen" ? "block" : "none";
+    });
+</script>

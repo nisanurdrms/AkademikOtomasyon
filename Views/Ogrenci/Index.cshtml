@@ -1,0 +1,113 @@
+
+@model List<AkademikOtomasyon.Models.Ogrenci>
+
+<div>
+    <br />
+
+    <h3>Öğrenci Listesi</h3>
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Memur"))
+    {
+        <div class="mb-3 text-end">
+            <a class="btn btn-primary"
+               asp-controller="Ogrenci"
+               asp-action="OgrenciKayit">
+                + Öğrenci Ekle
+            </a>
+        </div>
+    }
+
+    <form method="get" asp-action="OgrenciListele">
+        <div class="form-row">
+            <div class="col-md-3">
+                <input type="text" name="ogrenciNo"
+                       class="form-control"
+                       placeholder="Öğrenci No"
+                       value="@ViewData["ogrenciNo"]" />
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" name="adi"
+                       class="form-control"
+                       placeholder="Ad"
+                       value="@ViewData["adi"]" />
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" name="soyadi"
+                       class="form-control"
+                       placeholder="Soyad"
+                       value="@ViewData["soyadi"]" />
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">
+                    Filtrele
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <br />
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Öğrenci No</th>
+                <th>Adı</th>
+                <th>Soyadı</th>
+                <th>Sınıfı</th>
+                <th>Bölüm ID</th>
+                <th>ePosta</th>
+
+                @if (User.IsInRole("Admin") || User.IsInRole("Memur"))
+                {
+                    <th>Düzenle</th>
+                    <th>Sil</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.id</td>
+                    <td>@item.OgrNo</td>
+                    <td>@item.Ad</td>
+                    <td>@item.Soyad</td>
+                    <td>@item.Sinif</td>
+                    <td>@item.Bolumid</td>
+                    <td>@item.ePosta</td>
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Memur"))
+                    {
+                        <td>
+                            <a class="btn btn-warning"
+                               asp-controller="Ogrenci"
+                               asp-action="OgrenciGetir"
+                               asp-route-id="@item.id">
+                                Düzenle
+                            </a>
+                        </td>
+
+                        <td>
+                            <form asp-controller="Ogrenci"
+                                  asp-action="OgrenciSil"
+                                  asp-route-id="@item.id"
+                                  method="post"
+                                  onsubmit="return confirm('Bu öğrenciyi silmek istediğinize emin misiniz?');">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-danger">
+                                    Sil
+                                </button>
+                            </form>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

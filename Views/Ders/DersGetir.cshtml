@@ -1,0 +1,49 @@
+
+@model AkademikOtomasyon.Models.Ders
+
+<div class="center">
+
+    @using (Html.BeginForm("DersDuzenle", "Ders", FormMethod.Post))
+    {
+        <b>Ders ID</b>
+        @Html.TextBoxFor(x => x.id, new { @class = "form-control", @readonly = "readonly" })
+
+        <b>Ders Adı</b>
+        @Html.TextBoxFor(x => x.DersAdi, new { @class = "form-control" })
+
+        <b>Bölüm Seçiniz</b>
+        <select class="form-control" name="Bolumid" required>
+            @foreach (var bolum in ViewBag.Bolumler)
+            {
+                <option value="@bolum.id"
+                        selected="@(bolum.id == Model.Bolumid)">
+                    @bolum.BolumAdi
+                </option>
+            }
+        </select>
+
+        <b>Öğretmen Seçiniz</b>
+        <select class="form-control" name="OgretmenID" required>
+            @foreach (var ogrt in ViewBag.Ogretmenler)
+            {
+                <option value="@ogrt.id"
+                        selected="@(ogrt.id == Model.OgretmenID)">
+                    @ogrt.Ad @ogrt.Soyad
+                </option>
+            }
+        </select>
+
+        <b>AKTS</b>
+        @Html.TextBoxFor(x => x.ACTS, new { @class = "form-control", type = "number" })
+
+        <b>Sınıf</b>
+        @Html.TextBoxFor(x => x.Sinif, new { @class = "form-control", type = "number" })
+
+        <br />
+
+        <button type="submit" class="btn btn-warning">
+            Kaydet
+        </button>
+    }
+
+</div>

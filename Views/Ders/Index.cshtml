@@ -1,0 +1,85 @@
+
+@model List<AkademikOtomasyon.Models.Ders>
+
+<div>
+    <br />
+    <h3>Ders Listesi</h3>
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Memur"))
+    {
+        <div class="mb-3 text-end">
+            <a class="btn btn-primary"
+               asp-controller="Ders"
+               asp-action="DersKayit">
+                + Ders Ekle
+            </a>
+        </div>
+    }
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Ders ID</th>
+                <th>Ders Adı</th>
+                <th>Bölüm ID</th>
+                <th>Öğretmen</th>
+                <th>AKTS</th>
+                <th>Sınıf</th>
+
+                @if (User.IsInRole("Admin") || User.IsInRole("Memur"))
+                {
+                    <th>Düzenle</th>
+                    <th>Sil</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.id</td>
+                    <td>@item.DersAdi</td>
+                    <td>@item.Bolumid</td>
+
+                    <td>
+                        @{
+                            var ogretmen = ((List<AkademikOtomasyon.Models.Ogretmen>)ViewBag.Ogretmenler)
+                                .FirstOrDefault(o => o.id == item.OgretmenID);
+                        }
+                        @(ogretmen != null ? ogretmen.Ad + " " + ogretmen.Soyad : "Atanmamış")
+                    </td>
+
+                    <td>@item.ACTS</td>
+                    <td>@item.Sinif</td>
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Memur"))
+                    {
+                        <td>
+                            <a class="btn btn-warning"
+                               asp-controller="Ders"
+                               asp-action="DersGetir"
+                               asp-route-id="@item.id">
+                                Düzenle
+                            </a>
+                        </td>
+
+                        <td>
+                            <form asp-controller="Ders"
+                                  asp-action="DersSil"
+                                  asp-route-id="@item.id"
+                                  method="post"
+                                  onsubmit="return confirm('Bu dersi silmek istediğinize emin misiniz?');">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-danger">
+                                    Sil
+                                </button>
+                            </form>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

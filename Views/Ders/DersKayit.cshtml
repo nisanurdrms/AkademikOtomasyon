@@ -1,0 +1,68 @@
+
+@model List<AkademikOtomasyon.Models.Bolum>
+
+<form method="post" asp-controller="Ders" asp-action="DersKayit">
+
+    <div class="form-group">
+        <label>Ders Adı</label>
+        <input type="text" class="form-control"
+               id="DersAdi" name="DersAdi"
+               placeholder="Ders adını giriniz" required>
+    </div>
+
+    <div class="form-group">
+        <label>Bölüm Seçiniz</label>
+        <select class="form-control" id="Bolumid"
+                name="Bolumid" required>
+            <option value="">Bölüm Seçiniz</option>
+
+            @foreach (var bolum in Model)
+            {
+                <option value="@bolum.id">
+                    @bolum.BolumAdi
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Öğretmen Seçiniz</label>
+        <select class="form-control" id="OgretmenID"
+                name="OgretmenID" required>
+            <option value="">Öğretmen Seçiniz</option>
+
+            @foreach (var ogrt in ViewBag.Ogretmenler)
+            {
+                <option value="@ogrt.id">
+                    @ogrt.Ad @ogrt.Soyad
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>AKTS</label>
+        <input type="number" class="form-control"
+               id="ACTS" name="ACTS"
+               placeholder="AKTS giriniz" required>
+    </div>
+
+    <div class="form-group">
+        <label>Sınıf</label>
+        <select class="form-control" id="Sinif"
+                name="Sinif" required>
+            <option value="">Sınıf Seçiniz</option>
+            <option value="1">1. Sınıf</option>
+            <option value="2">2. Sınıf</option>
+            <option value="3">3. Sınıf</option>
+            <option value="4">4. Sınıf</option>
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Kaydet
+    </button>
+
+</form>

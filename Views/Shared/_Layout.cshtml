@@ -1,0 +1,177 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AkademikOtomasyon</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AkademikOtomasyon.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    AkademikOtomasyon
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarMenu"
+                        aria-controls="navbarMenu"
+                        aria-expanded="false"
+                        aria-label="Menüyü Aç">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                            @* Öğrenci yönetimi: Admin, Memur ve Öğretmen *@
+                            @if (User.IsInRole("Admin") || User.IsInRole("Memur") || User.IsInRole("Ogretmen"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Ogrenci"
+                                       asp-action="Index">
+                                        Öğrenciler
+                                    </a>
+                                </li>
+                            }
+
+                            @* Öğrenci kendi profilini görür *@
+                            @if (User.IsInRole("Ogrenci"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Ogrenci"
+                                       asp-action="Profilim">
+                                        Profilim
+                                    </a>
+                                </li>
+                            }
+
+                            @* Dersler *@
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="Ders"
+                                   asp-action="Index">
+                                    Dersler
+                                </a>
+                            </li>
+
+                            @* Bölümler sadece Admin *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Bolum"
+                                       asp-action="Index">
+                                        Bölümler
+                                    </a>
+                                </li>
+                            }
+
+                            @* Öğretmen listesi öğretmen rolüne gösterilmez *@
+                            @if (!User.IsInRole("Ogretmen"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Ogretmen"
+                                       asp-action="Index">
+                                        Öğretmenler
+                                    </a>
+                                </li>
+                            }
+
+                            @* Öğretmen kendi profilini görür *@
+                            @if (User.IsInRole("Ogretmen"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Ogretmen"
+                                       asp-action="Profilim">
+                                        Profilim
+                                    </a>
+                                </li>
+                            }
+
+                            @* Not yönetimi *@
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="Notlar"
+                                   asp-action="Index">
+                                    Not Yönetimi
+                                </a>
+                            </li>
+
+                            @* Kullanıcı yönetimi sadece Admin *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Kullanici"
+                                       asp-action="Index">
+                                        Kullanıcı Yönetimi
+                                    </a>
+                                </li>
+                            }
+
+                        </ul>
+
+                        @* Kullanıcı bilgileri ve çıkış *@
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="text-secondary">
+                                <strong>@User.Identity.Name</strong>
+
+                                <span class="badge bg-secondary ms-1">
+                                    @User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value
+                                </span>
+                            </span>
+
+                            <a class="btn btn-outline-danger btn-sm"
+                               asp-controller="Account"
+                               asp-action="Logout">
+                                Çıkış Yap
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - AkademikOtomasyon
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

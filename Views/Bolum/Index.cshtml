@@ -1,0 +1,59 @@
+
+@model List<AkademikOtomasyon.Models.Bolum>
+
+<div>
+    <br />
+    <h3>Bölüm Yönetimi</h3>
+
+    <div class="mb-3 text-end">
+        <a class="btn btn-primary"
+           asp-controller="Bolum"
+           asp-action="BolumKayit">
+            + Bölüm Ekle
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Bölüm ID</th>
+                <th>Bölüm Adı</th>
+                <th>Düzenle</th>
+                <th>Sil</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.id</td>
+                    <td>@item.BolumAdi</td>
+
+                    <td>
+                        <a class="btn btn-warning"
+                           asp-controller="Bolum"
+                           asp-action="BolumGetir"
+                           asp-route-id="@item.id">
+                            Düzenle
+                        </a>
+                    </td>
+
+                    <td>
+                        <form asp-controller="Bolum"
+                              asp-action="BolumSil"
+                              asp-route-id="@item.id"
+                              method="post"
+                              onsubmit="return confirm('Bu bölümü silmek istediğinize emin misiniz?');">
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-danger">
+                                Sil
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

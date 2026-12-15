@@ -1,0 +1,15 @@
+@model AkademikOtomasyon.Models.Bolum
+
+<div class="center">
+    @using (Html.BeginForm("BolumDuzenle", "Bolum", FormMethod.Post))
+    {
+        <b>Bölüm ID</b>
+        @Html.TextBoxFor(x => x.id, new { @class = "form-control" })
+
+        <b>Bölüm Adı</b>
+        @Html.TextBoxFor(x => x.BolumAdi, new { @class = "form-control" })
+
+        <br/>
+        <button type="submit" class="btn btn-warning">Kaydet</button>
+    }
+</div>

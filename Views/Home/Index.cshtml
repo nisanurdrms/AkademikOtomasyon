@@ -1,0 +1,175 @@
+﻿
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container mt-4">
+
+    <div class="p-5 mb-4 bg-light rounded-3 text-center">
+        <h1 class="display-5 fw-bold">Akademik Otomasyon</h1>
+    </div>
+
+    
+    <h3 class="mb-4">Hızlı İşlemler</h3>
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-3">
+            <a asp-controller="Ogrenci" asp-action="OgrenciKayit"
+               class="btn btn-outline-primary w-100 p-3">
+                 Öğrenci Ekle
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Ders" asp-action="DersKayit"
+               class="btn btn-outline-success w-100 p-3">
+                 Ders Ekle
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Ogretmen" asp-action="OgretmenKayit"
+               class="btn btn-outline-info w-100 p-3">
+                 Öğretmen Ekle
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Notlar" asp-action="NotKayit"
+               class="btn btn-outline-danger w-100 p-3">
+                 Not Gir
+            </a>
+        </div>
+
+    </div>
+
+    
+    <h3 class="mb-4">Yönetim Paneli</h3>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <a asp-controller="Ogrenci" asp-action="Index"
+               class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        
+                        <h4>Öğrenci Yönetimi</h4>
+                        <span class="btn btn-primary">Öğrencilere Git</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a asp-controller="Ders" asp-action="Index"
+               class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        
+                        <h4>Ders Yönetimi</h4>
+                        <span class="btn btn-success">Derslere Git</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a asp-controller="Bolum" asp-action="Index"
+               class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        
+                        <h4>Bölüm Yönetimi</h4>
+                        <span class="btn btn-warning">Bölümlere Git</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a asp-controller="Ogretmen" asp-action="Index"
+               class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        
+                        <h4>Öğretmen Yönetimi</h4>
+                        <span class="btn btn-info">Öğretmenlere Git</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a asp-controller="Notlar" asp-action="Index"
+               class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        
+                        <h4>Not Yönetimi</h4>
+                        <span class="btn btn-danger">Notlara Git</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <h3 class="mb-4">Sistem İstatistikleri</h3>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm border-primary h-100">
+                <div class="card-body text-center">
+                    
+                    <h3 class="text-primary">@ViewBag.OgrenciSayisi</h3>
+                    <p class="mb-0">Öğrenci</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm border-success h-100">
+                <div class="card-body text-center">
+                    
+                    <h3 class="text-success">@ViewBag.DersSayisi</h3>
+                    <p class="mb-0">Ders</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm border-warning h-100">
+                <div class="card-body text-center">
+                   
+                    <h3 class="text-warning">@ViewBag.BolumSayisi</h3>
+                    <p class="mb-0">Bölüm</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm border-info h-100">
+                <div class="card-body text-center">
+                    
+                    <h3 class="text-info">@ViewBag.OgretmenSayisi</h3>
+                    <p class="mb-0">Öğretmen</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg">
+            <div class="card shadow-sm border-danger h-100">
+                <div class="card-body text-center">
+                    
+                    <h3 class="text-danger">@ViewBag.NotSayisi</h3>
+                    <p class="mb-0">Not Kaydı</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

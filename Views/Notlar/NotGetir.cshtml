@@ -1,0 +1,54 @@
+
+@model AkademikOtomasyon.Models.Notlar
+
+<div>
+    <br />
+    <h3>Not Düzenle</h3>
+
+    <form method="post" asp-controller="Notlar" asp-action="NotDuzenle">
+
+        <input type="hidden" name="id" value="@Model.id" />
+
+        <div class="form-group">
+            <label>Öğrenci</label>
+            <select class="form-control" name="OgrenciID">
+                @foreach (var ogr in ViewBag.Ogrenciler)
+                {
+                    <option value="@ogr.id"
+                            selected="@(ogr.id == Model.OgrenciID)">
+                        @ogr.Ad @ogr.Soyad
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Ders</label>
+            <select class="form-control" name="DersID">
+                @foreach (var ders in ViewBag.Dersler)
+                {
+                    <option value="@ders.id"
+                            selected="@(ders.id == Model.DersID)">
+                        @ders.DersAdi
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Vize</label>
+            <input type="number" name="Vize"
+                   value="@Model.Vize" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Final</label>
+            <input type="number" name="Final"
+                   value="@Model.Final" class="form-control" />
+        </div>
+
+        <br />
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+
+    </form>
+</div>

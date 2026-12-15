@@ -1,0 +1,30 @@
+@model AkademikOtomasyon.Models.Ogrenci
+
+<div class="center">
+    @using (Html.BeginForm("OgrenciDuzenle", "Ogrenci", FormMethod.Post))
+    {
+        <b>Öğrenci ID</b>
+        @Html.TextBoxFor(x => x.id, new { @class = "form-control" })
+
+        <b>Öğrenci No</b>
+        @Html.TextBoxFor(x => x.OgrNo, new { @class = "form-control" })
+
+        <b>Ad</b>
+        @Html.TextBoxFor(x => x.Ad, new { @class = "form-control" })
+
+        <b>Soyad</b>
+        @Html.TextBoxFor(x => x.Soyad, new { @class = "form-control" })
+
+        <b>E-posta</b>
+        @Html.TextBoxFor(x => x.ePosta, new { @class = "form-control" })
+
+        <b>Bölüm ID</b>
+        @Html.TextBoxFor(x => x.Bolumid, new { @class = "form-control" })
+
+        <b>Sınıf</b>
+        @Html.TextBoxFor(x => x.Sinif, new { @class = "form-control" })
+
+        <br />
+        <button type="submit" class="btn btn-warning">Kaydet</button>
+    }
+</div>

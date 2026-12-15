@@ -1,0 +1,46 @@
+
+@model List<AkademikOtomasyon.Models.Bolum>
+
+<form method="post" asp-controller="Ogretmen" asp-action="OgretmenKayit">
+
+    <div class="form-group">
+        <label>Öğretmen Adı</label>
+        <input type="text" class="form-control"
+               id="Ad" name="Ad"
+               placeholder="Öğretmen adı" required>
+    </div>
+
+    <div class="form-group">
+        <label>Soyad</label>
+        <input type="text" class="form-control"
+               id="Soyad" name="Soyad"
+               placeholder="Öğretmen soyadı" required>
+    </div>
+
+    <div class="form-group">
+        <label>Bölüm Seçiniz</label>
+        <select class="form-control" id="Bolumid"
+                name="Bolumid" required>
+            <option value="">Bölüm Seçiniz</option>
+
+            @foreach (var bolum in Model)
+            {
+                <option value="@bolum.id">@bolum.BolumAdi</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Ünvan</label>
+        <input type="text" class="form-control"
+               id="Unvan" name="Unvan"
+               placeholder="Öğretmen ünvanı" required>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Kaydet
+    </button>
+
+</form>
